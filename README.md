@@ -1,6 +1,6 @@
-# Arte Vet - Website Moderno
+# VETCLINIC - Portfólio Premium
 
-Este projeto contém a estrutura completa para o novo site da **Arte Vet**.
+Este projeto contém a estrutura completa para o novo site de demonstração **VETCLINIC**.
 
 ## 🛠 Tecnologias
 - **HTML5 Semântico**: Estrutura moderna e otimizada.
@@ -13,7 +13,7 @@ Basta abrir o arquivo `index.html` em qualquer navegador moderno (Chrome, Edge, 
 
 ## 🎨 Personalização
 - **Imagens**: Procure pelos placeholders `[ESPAÇO PARA HERO IMAGE]` e `[FOTO FACHADA...]` no código para substituir pelos caminhos das suas imagens reais.
-- **Cores**: As cores foram configuradas no script do Tailwind no topo do arquivo HTML (`vet-teal`, `vet-lime`, `vet-coral`). Você pode alterá-las ali mesmo.
+- **Cores**: As cores foram configuradas no script do Tailwind no topo do arquivo HTML (`vet-pink`, `vet-lime`, `vet-violet`). Você pode alterá-las ali mesmo.
 
 ## 📱 Seções Incluídas
 1. **Hero**: Destaque e Call-to-Action.
