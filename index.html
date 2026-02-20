@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Clínica Veterinária Especializada 24h. Cuidado, excelência e infraestrutura moderna para o seu pet. Atendimento em toda a região.">
+    <title>Clínica Veterinária | Atendimento 24h</title>
+
+    <!-- Google Fonts: Outfit (Rounded & Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        'vet-pink': '#0082BC',  // Vibrant Pink (Hero)
+                        'vet-violet': '#6B70E0', // Indigo/Purple (Stats/Footer)
+                        'vet-lime': '#D0F25D',   // Acid Lime (Buttons/Highlights)
+                        'vet-blue': '#8DA0FF',   // Soft Blue for cards
+                        'vet-soft-pink': '#FFADC3', // Secondary Pink
+                        'vet-card-blue': '#A3B1FF',
+                    },
+                    borderRadius: {
+                        '4xl': '2.5rem',
+                        '5xl': '3rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(0, 0, 0, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .mask-image-b {
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-vet-lime selection:text-vet-violet">
+
+    <!-- Header (Transparent on Pink) -->
+    <header class="absolute top-0 w-full z-50 py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+
+            <!-- Logo -->
+            <a href="#" class="flex items-center">
+                <div class="flex items-center gap-2"><i data-lucide="paw-print" class="w-10 h-10 text-white"></i><span class="text-3xl font-black tracking-wider text-white">VET<span class="text-vet-lime font-light">CLINIC</span></span></div>
+            </a>
+
+            <!-- Nav (Desktop) -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-white/90">
+                <a href="#home" class="hover:text-white hover:font-bold transition-all">Home</a>
+                <a href="#servicos" class="hover:text-white hover:font-bold transition-all">Especialidades</a>
+                <a href="#unidades" class="hover:text-white hover:font-bold transition-all">Unidades</a>
+            </nav>
+
+            <!-- CTA -->
+            <div class="flex items-center gap-4">
+                <a href="#"
+                    class="hidden md:inline-flex px-6 py-3 bg-vet-lime text-vet-violet font-bold rounded-full hover:bg-white hover:scale-105 transition-all duration-300 shadow-lg">
+                    Agendar Agora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO Section (Full Background Image) -->
+    <section id="home" class="relative min-h-[90vh] flex items-center pt-24 pb-20 overflow-hidden">
+
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <picture>
+                <source media="(max-width: 768px)" srcset="heroimagecelular.png">
+                <img src="heroimage.png" alt="Hospital Veterinário" class="w-full h-full object-cover">
+            </picture>
+
+            <!-- Overlay Gradient for Text Readability -->
+            <div class="absolute inset-0 bg-gradient-to-r from-vet-pink/95 via-vet-pink/70 to-transparent"></div>
+            <!-- Extra Bottom Gradient for Content Blend -->
+            <div class="absolute bottom-0 w-full h-48 bg-gradient-to-t from-vet-violet to-transparent opacity-90"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-10">
+            <!-- Left Content -->
+            <div class="py-10">
+                <div class="mb-6 flex animate-pulse">
+                    <span
+                        class="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-red-600 text-white text-base font-extrabold shadow-[0_0_20px_rgba(220,38,38,0.7)] border-2 border-red-400">
+                        <i data-lucide="siren" class="w-5 h-5 animate-bounce"></i>
+                        PLANTÃO 24 HORAS - ABERTO AGORA
+                    </span>
+                </div>
+
+                <h1 class="text-5xl lg:text-7xl font-extrabold text-white leading-[1.1] mb-6 drop-shadow-md">
+                    Com carinho <br>
+                    para os seus <span class="text-lime-300">pets.</span>
+                </h1>
+
+                <p class="text-lg text-white font-medium leading-relaxed max-w-lg mb-8 drop-shadow-sm">
+                    Sua paixão por animais encontra nossa excelência em medicina veterinária. Estrutura completa 24h para o cuidado que seu pet merece.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#sobre"
+                        class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-vet-violet bg-vet-lime rounded-full hover:scale-105 transition-transform duration-300 shadow-xl border-2 border-white/20 backdrop-blur-sm">
+                        Conheça Mais
+                    </a>
+                </div>
+            </div>
+            <!-- Right Content (Empty - to let image show) -->
+            <div></div>
+        </div>
+    </section>
+
+    <!-- Stats Bar (Purple) - MOVED HERE & UPDATED DESIGN -->
+    <div class="bg-vet-violet py-12 relative z-20 overflow-hidden">
+        <!-- Background Decoration -->
+        <div
+            class="absolute top-0 right-0 w-64 h-64 bg-vet-lime rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/20">
+
+                <div class="p-4">
+                    <div class="text-5xl font-extrabold mb-2 text-vet-lime">24h</div>
+                    <div class="text-xl font-bold mb-1 text-white">Estamos abertos</div>
+                    <p class="text-white/70 text-sm">Todos os dias, 24 horas!</p>
+                </div>
+
+                <div class="p-4">
+                    <div class="text-4xl font-extrabold mb-2 text-white">18.569</div>
+                    <div class="text-lg font-bold text-white">Consultas Realizadas</div>
+                    <p class="text-white/70 text-sm">Dedicação total a cada atendimento</p>
+                </div>
+
+                <div class="p-4">
+                    <div class="text-4xl font-extrabold mb-2 text-white">11.522</div>
+                    <div class="text-lg font-bold text-white">Cirurgias Realizadas</div>
+                    <p class="text-white/70 text-sm">Excelência e segurança</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Team / Units Section (Redesigned based on "Bem-Vindo" reference) -->
+    <section id="unidades" class="bg-vet-pink py-16 relative z-20 text-white overflow-hidden">
+        <!-- Background Pattern/Gradient to match reference depth -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/10 to-transparent pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center lg:items-start gap-12">
+
+                <!-- Left Side: Welcome & Logo -->
+                <div class="lg:w-1/3 text-center lg:text-left flex flex-col items-center lg:items-start">
+                    <h2 class="text-2xl lg:text-3xl italic font-bold text-white/90 mb-6 drop-shadow-md font-serif">
+                        Bem-Vindo!</h2>
+
+                    <div class="relative">
+                        <!-- Logo/Illustration Placeholder matched to reference -->
+                        <!-- Using the existing logo class but making it larger -->
+                        <div class="relative mb-6"><div class="flex items-center gap-2"><i data-lucide="paw-print" class="w-12 h-12 text-vet-lime"></i><span class="text-4xl lg:text-5xl font-black tracking-wider text-white">VET<span class="text-vet-lime font-light">CLINIC</span></span></div></div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Units Grid -->
+                <!-- Grid 2x2 -->
+                <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-4 w-full">
+
+                    <!-- Unit: Campo Limpo -->
+                    <div
+                        class="flex items-center gap-4 bg-white/5 p-4 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="relative flex-shrink-0">
+                            <!-- Icon Circle -->
+                            <div
+                                class="w-16 h-16 bg-sky-900 rounded-full flex items-center justify-center border-2 border-white relative z-10 shadow-lg">
+                                <i data-lucide="map-pin" class="w-8 h-8 text-white fill-current"></i>
+                            </div>
+                            <!-- Map Blob decoration behind -->
+                            <div class="absolute -inset-1 bg-white rounded-full blur-sm opacity-30"></div>
+                        </div>
+                        <div>
+                            <span
+                                class="block text-vet-lime text-xs uppercase font-bold tracking-wider mb-0.5 opacity-80">Unidade:</span>
+                            <h3 class="text-xl font-bold leading-tight">Unidade Central</h3>
+                            <a href="#"
+                                class="flex items-center gap-2 text-white/90 hover:text-white mt-1 group">
+                                <div
+                                    class="bg-sky-900 p-1 rounded-full group-hover:bg-vet-lime group-hover:text-sky-900 transition-colors">
+                                    <i data-lucide="phone" class="w-3 h-3"></i>
+                                </div>
+                                <span class="font-semibold tracking-wide">(00) 00000-0000</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Unit: Interlagos -->
+                    <div
+                        class="flex items-center gap-4 bg-white/5 p-4 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="relative flex-shrink-0">
+                            <div
+                                class="w-16 h-16 bg-sky-900 rounded-full flex items-center justify-center border-2 border-white relative z-10 shadow-lg">
+                                <i data-lucide="map-pin" class="w-8 h-8 text-white fill-current"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <span
+                                class="block text-vet-lime text-xs uppercase font-bold tracking-wider mb-0.5 opacity-80">Unidade:</span>
+                            <h3 class="text-xl font-bold leading-tight">Unidade Sul</h3>
+                            <a href="#"
+                                class="flex items-center gap-2 text-white/90 hover:text-white mt-1 group">
+                                <div
+                                    class="bg-sky-900 p-1 rounded-full group-hover:bg-vet-lime group-hover:text-sky-900 transition-colors">
+                                    <i data-lucide="phone" class="w-3 h-3"></i>
+                                </div>
+                                <span class="font-semibold tracking-wide">(00) 00000-0000</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Unit: Embu das Artes -->
+                    <div
+                        class="flex items-center gap-4 bg-white/5 p-4 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="relative flex-shrink-0">
+                            <div
+                                class="w-16 h-16 bg-sky-900 rounded-full flex items-center justify-center border-2 border-white relative z-10 shadow-lg">
+                                <i data-lucide="map-pin" class="w-8 h-8 text-white fill-current"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <span
+                                class="block text-vet-lime text-xs uppercase font-bold tracking-wider mb-0.5 opacity-80">Unidade:</span>
+                            <h3 class="text-xl font-bold leading-tight">Unidade Norte</h3>
+                            <a href="#"
+                                class="flex items-center gap-2 text-white/90 hover:text-white mt-1 group">
+                                <div
+                                    class="bg-sky-900 p-1 rounded-full group-hover:bg-vet-lime group-hover:text-sky-900 transition-colors">
+                                    <i data-lucide="phone" class="w-3 h-3"></i>
+                                </div>
+                                <span class="font-semibold tracking-wide">(00) 00000-0000</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Unit: Unidade Móvel -->
+                    <div
+                        class="flex items-center gap-4 bg-white/5 p-4 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="relative flex-shrink-0">
+                            <div
+                                class="w-16 h-16 bg-sky-900 rounded-full flex items-center justify-center border-2 border-white relative z-10 shadow-lg">
+                                <!-- Ambulance/Car Icon -->
+                                <i data-lucide="ambulance" class="w-8 h-8 text-white fill-current"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <span
+                                class="block text-vet-lime text-xs uppercase font-bold tracking-wider mb-0.5 opacity-80">Serviço:</span>
+                            <h3 class="text-xl font-bold leading-tight uppercase">Unidade Móvel</h3>
+                            <a href="#"
+                                class="flex items-center gap-2 text-white/90 hover:text-white mt-1 group">
+                                <div
+                                    class="bg-sky-900 p-1 rounded-full group-hover:bg-vet-lime group-hover:text-sky-900 transition-colors">
+                                    <i data-lucide="phone" class="w-3 h-3"></i>
+                                </div>
+                                <span class="font-semibold tracking-wide">(00) 00000-0000</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER (White Rounded Card Effect) -->
+    <div class="bg-slate-100 pt-16 pb-20 -mt-8 rounded-t-[3rem] relative z-10">
+
+        <!-- Services Stripes (MOVED TO TOP) -->
+        <section id="servicos" class="container mx-auto px-6 mb-20">
+            <h2 class="text-3xl font-bold text-slate-800 mb-10 text-center">Nossas Especialidades</h2>
+
+            <div class="space-y-4">
+                <!-- Service Item 1 -->
+                <div
+                    class="group relative bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-all border border-slate-100 flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="stethoscope" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Clínica Médica e Cirurgia</h3>
+                            <p class="text-slate-500 text-sm hidden sm:block">Ortopedia, Neurocirurgia, Tecidos Moles
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-vet-lime group-hover:border-vet-lime transition-colors">
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-slate-400 group-hover:text-vet-violet"></i>
+                    </div>
+                </div>
+
+                <!-- Service Item 2 -->
+                <div
+                    class="group relative bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-all border border-slate-100 flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="flask-conical" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Diagnóstico e Laboratório</h3>
+                            <p class="text-slate-500 text-sm hidden sm:block">Raio-X, Ultrassom, Análises Clínicas</p>
+                        </div>
+                    </div>
+                    <div
+                        class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-vet-lime group-hover:border-vet-lime transition-colors">
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-slate-400 group-hover:text-vet-violet"></i>
+                    </div>
+                </div>
+
+                <!-- Service Item 3 -->
+                <div
+                    class="group relative bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-all border border-slate-100 flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="heart-pulse" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Internação e Farmácia 24h</h3>
+                            <p class="text-slate-500 text-sm hidden sm:block">Monitoramento integral e medicamentos</p>
+                        </div>
+                    </div>
+                    <div
+                        class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-vet-lime group-hover:border-vet-lime transition-colors">
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-slate-400 group-hover:text-vet-violet"></i>
+                    </div>
+                </div>
+
+                <!-- Service Item 4 -->
+                <div
+                    class="group relative bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-all border border-slate-100 flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="scissors" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Campanha de Castração</h3>
+                            <p class="text-slate-500 text-sm hidden sm:block">Prevenção, cuidado e controle populacional
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-vet-lime group-hover:border-vet-lime transition-colors">
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-slate-400 group-hover:text-vet-violet"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMAGE CAROUSEL SECTION -->
+        <section class="mb-20 overflow-hidden py-10">
+            <div class="relative w-full">
+                <!-- Carousel Container with Scrolling Animation -->
+                <div class="flex gap-6 animate-scroll w-max">
+                    <!-- Duplicate items for seamless loop -->
+                    <!-- Standard placeholder images used since user asked for generic animal/procedure photos -->
+
+                    <!-- Item 1 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel.jpg" alt="Cuidados Diários"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-bold">Cuidados Diários</span>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel1.jpg" alt="Cirurgia Segura"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-bold">Cirurgia Segura</span>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel2.jpg" alt="Tecnologia"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-bold">Tecnologia</span>
+                        </div>
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel3.jpg" alt="Amor & Carinho"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-bold">Amor & Carinho</span>
+                        </div>
+                    </div>
+                    <!-- Item 5 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel4.jpg" alt="Especialistas"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-bold">Especialistas</span>
+                        </div>
+                    </div>
+                    <!-- Item 6 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel5.jpg" alt="Dedicação"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-bold">Dedicação</span>
+                        </div>
+                    </div>
+
+                    <!-- REPEAT for Loop -->
+                    <!-- Item 1 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel.jpg" alt="Cuidados Diários" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel1.jpg" alt="Cirurgia Segura" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel2.jpg" alt="Tecnologia" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel3.jpg" alt="Amor & Carinho" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Item 5 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel4.jpg" alt="Especialistas" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Item 6 -->
+                    <div class="w-80 h-64 rounded-3xl overflow-hidden shadow-lg relative group">
+                        <img src="carrossel5.jpg" alt="Dedicação" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+            <style>
+                @keyframes scroll {
+                    0% {
+                        transform: translateX(0);
+                    }
+
+                    100% {
+                        transform: translateX(-50%);
+                    }
+                }
+
+                .animate-scroll {
+                    animation: scroll 20s linear infinite;
+                }
+
+                .animate-scroll:hover {
+                    animation-play-state: paused;
+                }
+            </style>
+        </section>
+        <section id="sobre" class="container mx-auto px-6 mb-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+                <!-- Text Content -->
+                <div class="space-y-6">
+                    <span class="text-vet-pink font-bold tracking-wider uppercase text-sm">Nossa História</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-slate-800">Clínica Especializada - Cuidados Avançados para o seu pet</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Nossa clínica foi idealizada para inovar o conceito de cuidado e tratamento veterinário. Contamos com infraestrutura moderna e tecnologia de ponta na medicina veterinária, buscando sempre excelência para transformar a vida dos pets e tranquilizar suas famílias.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Dispomos de atendimento integral, instalações seguras e uma equipe multidisciplinar perfeitamente capacitada.
+                    </p>
+
+                    <div class="pt-6 border-t border-slate-200">
+                        <h3 class="text-xl font-bold text-vet-violet mb-2">Diretoria Clínica</h3>
+                        <p class="text-sm text-slate-500 mb-4 font-bold">Equipe de Especialistas</p>
+
+                        <div class="text-sm text-slate-600 space-y-4 text-justify">
+                            <p>
+                                Nossa liderança clínica conta com profissionais com mais de duas décadas de experiência dedicadas à medicina veterinária. Nascemos do sonho de oferecer um atendimento verdadeiramente humanizado, aliando precisão diagnóstica ao amor incondicional pelos animais.
+                            </p>
+                            <p>
+                                Nossa trajetória é marcada pelo compromisso com a vida, participando ativamente de campanhas de saúde preventiva e projetos de conscientização sobre o bem-estar animal em toda a comunidade.
+                            </p>
+                            <p>
+                                Com especializações em diversas áreas críticas como cirurgia de alta complexidade, ortopedia e neurologia, nossa equipe reúne um corpo clínico altamente treinado, pronto para intervir nas situações mais delicadas com técnica, agilidade e segurança.
+                            </p>
+                            <p>
+                                Hoje, representamos um polo de referência regional, garantindo a tranquilidade de milhares de tutores que confiam o que têm de mais precioso aos nossos cuidados todos os dias.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Side -->
+                <div class="relative">
+                    <div class="aspect-[3/4] rounded-[2.5rem] bg-slate-200 overflow-hidden shadow-xl relative">
+                        <!-- Imagem de Perfil -->
+                        <img src="https://images.unsplash.com/photo-1599443015574-be5fe8a05783?q=80&w=800&auto=format&fit=crop" alt="Profissional Veterinário" class="w-full h-full object-cover">
+                        <!-- Badge -->
+                        <div
+                            class="absolute bottom-6 right-6 bg-white/90 backdrop-blur p-4 rounded-2xl shadow-lg border border-white/50 max-w-xs">
+                            <p class="text-vet-violet font-bold text-lg">"Transformando vidas através da medicina
+                                veterinária com amor."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- TIMELINE SECTION -->
+        <section class="container mx-auto px-6 mb-24">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-12">Nossa Linha do Tempo</h2>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Vertical Line -->
+                <div
+                    class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-slate-200 transform md:-translate-x-1/2">
+                </div>
+
+                <div class="space-y-12">
+
+                    <!-- Item 1 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center w-full group">
+                        <!-- Date/Side Left (Desktop) -->
+                        <div class="md:w-1/2 md:pr-12 md:text-right pl-12 md:pl-0">
+                            <span class="text-vet-pink font-bold text-sm tracking-wider">11.08.2015</span>
+                            <h3 class="text-xl font-bold text-slate-800">Fundação da Clínica</h3>
+                            <p class="text-slate-500 text-sm mt-1">Inauguração do nosso centro veterinário. O complexo mais equipado e moderno projetado para a região.</p>
+                        </div>
+                        <!-- Circle -->
+                        <div
+                            class="absolute left-0 top-0 md:left-1/2 w-8 h-8 rounded-full bg-white border-4 border-vet-pink transform md:-translate-x-1/2 z-10 shadow-sm group-hover:scale-110 transition-transform">
+                        </div>
+                        <!-- Empty Right (Desktop) -->
+                        <div class="hidden md:block md:w-1/2"></div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center w-full group">
+                        <div class="hidden md:block md:w-1/2"></div>
+                        <!-- Circle -->
+                        <div
+                            class="absolute left-0 top-0 md:left-1/2 w-8 h-8 rounded-full bg-white border-4 border-vet-violet transform md:-translate-x-1/2 z-10 shadow-sm group-hover:scale-110 transition-transform">
+                        </div>
+                        <!-- Content Right -->
+                        <div class="md:w-1/2 md:pl-12 pl-12">
+                            <span class="text-vet-violet font-bold text-sm tracking-wider">15.11.2015</span>
+                            <h3 class="text-xl font-bold text-slate-800">Plantão 24 horas!</h3>
+                            <p class="text-slate-500 text-sm mt-1">O Hospital começa a funcionar 24h por dia! O primeiro
+                                da região.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center w-full group">
+                        <div class="md:w-1/2 md:pr-12 md:text-right pl-12 md:pl-0">
+                            <span class="text-vet-pink font-bold text-sm tracking-wider">01.11.2016</span>
+                            <h3 class="text-xl font-bold text-slate-800">Unidade Unidade Central</h3>
+                            <p class="text-slate-500 text-sm mt-1">Expansão do nosso atendimento com a nova unidade estratégica.</p>
+                        </div>
+                        <div
+                            class="absolute left-0 top-0 md:left-1/2 w-8 h-8 rounded-full bg-white border-4 border-vet-pink transform md:-translate-x-1/2 z-10 shadow-sm group-hover:scale-110 transition-transform">
+                        </div>
+                        <div class="hidden md:block md:w-1/2"></div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center w-full group">
+                        <div class="hidden md:block md:w-1/2"></div>
+                        <div
+                            class="absolute left-0 top-0 md:left-1/2 w-8 h-8 rounded-full bg-white border-4 border-vet-violet transform md:-translate-x-1/2 z-10 shadow-sm group-hover:scale-110 transition-transform">
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 pl-12">
+                            <span class="text-vet-violet font-bold text-sm tracking-wider">21.09.2017</span>
+                            <h3 class="text-xl font-bold text-slate-800">Unidade de Especialidades</h3>
+                            <p class="text-slate-500 text-sm mt-1">Nossa rede chega a mais uma importante região para salvar vidas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center w-full group">
+                        <div class="md:w-1/2 md:pr-12 md:text-right pl-12 md:pl-0">
+                            <span class="text-vet-pink font-bold text-sm tracking-wider">23.05.2019</span>
+                            <h3 class="text-xl font-bold text-slate-800">Nova Unidade Integrada</h3>
+                            <p class="text-slate-500 text-sm mt-1">Inauguração do polo de excelência e alta complexidade operatória.</p>
+                        </div>
+                        <div
+                            class="absolute left-0 top-0 md:left-1/2 w-8 h-8 rounded-full bg-white border-4 border-vet-pink transform md:-translate-x-1/2 z-10 shadow-sm group-hover:scale-110 transition-transform">
+                        </div>
+                        <div class="hidden md:block md:w-1/2"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- STRUCTURE TABS SECTION -->
+        <section id="estrutura" class="container mx-auto px-6 mb-24">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-10">Nossa Estrutura</h2>
+
+            <div x-data="{ activeTab: 'cirurgia' }" class="w-full">
+                <!-- Tab Nav -->
+                <div class="flex flex-wrap justify-center gap-4 mb-10">
+                    <button @click="activeTab = 'cirurgia'"
+                        :class="activeTab === 'cirurgia' ? 'bg-vet-violet text-white shadow-lg scale-105' : 'bg-white text-slate-600 hover:bg-slate-50'"
+                        class="px-6 py-3 rounded-full font-bold transition-all border border-slate-100">
+                        Centro Cirúrgico
+                    </button>
+                    <button @click="activeTab = 'diagnostico'"
+                        :class="activeTab === 'diagnostico' ? 'bg-vet-violet text-white shadow-lg scale-105' : 'bg-white text-slate-600 hover:bg-slate-50'"
+                        class="px-6 py-3 rounded-full font-bold transition-all border border-slate-100">
+                        Centro de Diagnósticos
+                    </button>
+                    <button @click="activeTab = 'internacao'"
+                        :class="activeTab === 'internacao' ? 'bg-vet-violet text-white shadow-lg scale-105' : 'bg-white text-slate-600 hover:bg-slate-50'"
+                        class="px-6 py-3 rounded-full font-bold transition-all border border-slate-100">
+                        Internação
+                    </button>
+                    <button @click="activeTab = 'farmacia'"
+                        :class="activeTab === 'farmacia' ? 'bg-vet-violet text-white shadow-lg scale-105' : 'bg-white text-slate-600 hover:bg-slate-50'"
+                        class="px-6 py-3 rounded-full font-bold transition-all border border-slate-100">
+                        Farmácia Veterinária
+                    </button>
+                </div>
+
+                <!-- Tab Content: Cirurgia -->
+                <div x-show="activeTab === 'cirurgia'"
+                    class="grid md:grid-cols-2 gap-8 items-center animate-fade-in-up">
+                    <div
+                        class="bg-gray-200 rounded-[2rem] h-80 overflow-hidden relative flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1584467735815-f778f274e296?q=80&w=800&auto=format&fit=crop" alt="Centro Cirúrgico" class="w-full h-full object-cover">
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-bold text-vet-pink">Centro Cirúrgico Completo</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Nosso centro cirúrgico está equipado com anestesia inalatória, ventilação assistida e
+                            monitoramento de todos os parâmetros vitais. Com uma completa estrutura, realizamos de
+                            pequenas a mais complexas cirurgias.
+                        </p>
+                        <ul class="space-y-2 mt-4">
+                            <li class="flex items-center gap-2 text-slate-700 font-medium">
+                                <i data-lucide="check-circle-2" class="text-vet-lime w-5 h-5"></i> Cirurgias em Tecidos
+                                Moles
+                            </li>
+                            <li class="flex items-center gap-2 text-slate-700 font-medium">
+                                <i data-lucide="check-circle-2" class="text-vet-lime w-5 h-5"></i> Ortopedia
+                            </li>
+                            <li class="flex items-center gap-2 text-slate-700 font-medium">
+                                <i data-lucide="check-circle-2" class="text-vet-lime w-5 h-5"></i> Neurocirurgia
+                            </li>
+                            <li class="flex items-center gap-2 text-slate-700 font-medium">
+                                <i data-lucide="check-circle-2" class="text-vet-lime w-5 h-5"></i> Oncologia
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Diagnostico -->
+                <div x-show="activeTab === 'diagnostico'"
+                    class="grid md:grid-cols-2 gap-8 items-center animate-fade-in-up" style="display: none;">
+                    <div
+                        class="bg-gray-200 rounded-[2rem] h-80 overflow-hidden relative flex items-center justify-center">
+                        <span class="text-slate-400 font-bold">[FOTO DIAGNÓSTICO]</span>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-bold text-vet-pink">Centro de Diagnósticos</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Sabemos como é importante obter um exame diagnóstico completo para identificar qual será o
+                            tratamento adequado e por isso nossas unidades contam com aparelho de raio X, aparelho de
+                            ultrassom e laboratório clínico.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            Com nossos equipamentos a disposição dos pacientes podemos ter diagnósticos com mais rapidez
+                            e eficiência.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Internacao -->
+                <div x-show="activeTab === 'internacao'"
+                    class="grid md:grid-cols-2 gap-8 items-center animate-fade-in-up" style="display: none;">
+                    <div
+                        class="bg-gray-200 rounded-[2rem] h-80 overflow-hidden relative flex items-center justify-center">
+                        <span class="text-slate-400 font-bold">[FOTO INTERNAÇÃO]</span>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-bold text-vet-pink">Internação 24h</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Internação para cães e gatos com uma área específica para doenças infectocontagiosas.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            24 horas por dia nossos médicos veterinários e auxiliares realizam o acompanhamento dos
+                            pacientes internados garantindo todo o cuidado e tratamento necessário.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Farmacia -->
+                <div x-show="activeTab === 'farmacia'" class="grid md:grid-cols-2 gap-8 items-center animate-fade-in-up"
+                    style="display: none;">
+                    <div
+                        class="bg-gray-200 rounded-[2rem] h-80 overflow-hidden relative flex items-center justify-center">
+                        <span class="text-slate-400 font-bold">[FOTO FARMÁCIA]</span>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-bold text-vet-pink">Farmácia Veterinária</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Nossa farmácia veterinária também funciona 24 horas para que nossos clientes possam comprar
+                            a qualquer hora os medicamentos e rações especiais para seus pets.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed font-semibold">
+                            Farmácia veterinária completa com rações medicamentosas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AlpineJS for Tabs Interaction -->
+            <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+            <style>
+                .animate-fade-in-up {
+                    animation: fadeInUp 0.5s ease-out;
+                }
+
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(10px);
+                    }
+
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            </style>
+        </section>
+
+        <!-- Services Stripes -->
+
+    </div>
+
+
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-white pt-16 pb-8 border-t border-slate-100">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-8 flex justify-center items-center gap-2">
+                <i data-lucide="paw-print" class="w-8 h-8 text-vet-pink"></i>
+                <span class="text-2xl font-black tracking-wider text-slate-800">VET<span class="text-vet-lime font-light">CLINIC</span></span>
+            </div>
+            <p class="text-slate-500 mb-6 max-w-md mx-auto">
+                Cuidado completo para seu pet. Equipe veterinária experiente e estrutura moderna.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-slate-600 mb-8 max-w-2xl mx-auto font-medium text-sm">
+                <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-vet-pink"></i><span>Atendimento em toda a região</span></div>
+                <div class="hidden md:block text-slate-300">|</div>
+                <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-vet-pink"></i><span>(00) 00000-0000</span></div>
+                <div class="hidden md:block text-slate-300">|</div>
+                <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-vet-pink"></i><span>contato@empresaexemplo.com</span></div>
+            </div>
+
+            <div class="flex justify-center gap-4 mb-10">
+                <a href="#"
+                    class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-vet-violet hover:text-white transition-all"><i
+                        data-lucide="instagram"></i></a>
+                <a href="#"
+                    class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-blue-600 hover:text-white transition-all"><i
+                        data-lucide="facebook"></i></a>
+                <a href="#"
+                    class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-green-500 hover:text-white transition-all"><i
+                        data-lucide="message-circle"></i></a>
+            </div>
+            
+            <p class="text-xs text-slate-400 mb-2">© 2024 Clínica Exemplo. Todos os direitos reservados. Projeto Fictício para Portfólio.</p>
+            <a href="https://www.uebistudio.com.br" target="_blank" class="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest text-slate-400 hover:text-slate-600 transition-colors">
+                Projeto demonstrativo desenvolvido por <span class="font-bold">UEBI Studio</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
